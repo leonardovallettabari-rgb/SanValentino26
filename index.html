@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>San Valentino 💘</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+  overflow: hidden;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 20px;
+}
+
+img {
+  width: 220px;
+}
+
+h1 {
+  color: #d63384;
+  font-size: 28px;
+  margin: 20px 0;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes, #promise {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+/* cuoricini */
+.heart {
+  position: absolute;
+  color: #ff6b81;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <!-- 🐻 ORSETTO CARTONE -->
+  <img src="data:image/svg+xml;utf8,
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+    <circle cx='100' cy='110' r='60' fill='%23c68642'/>
+    <circle cx='55' cy='60' r='25' fill='%23c68642'/>
+    <circle cx='145' cy='60' r='25' fill='%23c68642'/>
+    <circle cx='85' cy='105' r='8' fill='black'/>
+    <circle cx='115' cy='105' r='8' fill='black'/>
+    <ellipse cx='100' cy='125' rx='15' ry='10' fill='%238b5a2b'/>
+  </svg>">
+  <h1>Vuoi essere il mio Valentino? 💝</h1>
+
+  <div class="buttons">
+    <button id="yes">Sì 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const content = document.getElementById("content");
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.transform =
+    `translate(${Math.random()*200-100}px, ${Math.random()*80-40}px)`;
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+  content.innerHTML = `
+    <!-- 🦭 FOCHETTA CARTONE -->
+    <img src="data:image/svg+xml;utf8,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
+      <ellipse cx='100' cy='120' rx='70' ry='45' fill='%23b0c4de'/>
+      <circle cx='75' cy='105' r='7' fill='black'/>
+      <circle cx='125' cy='105' r='7' fill='black'/>
+      <ellipse cx='100' cy='125' rx='10' ry='6' fill='%23708090'/>
+      <circle cx='40' cy='140' r='15' fill='%23b0c4de'/>
+      <circle cx='160' cy='140' r='15' fill='%23b0c4de'/>
+    </svg>">
+    <h1>Promettimi che sarai sempre il mio Valentino 💞</h1>
+    <div class="buttons">
+      <button id="promise">Te lo prometto 💖</button>
+    </div>
+  `;
+
+  document.getElementById("promise").addEventListener("click", () => {
+    content.innerHTML = `
+      <h1>Non vedo l’ora di passare</h1>
+      <h1>San Valentino con te 🥰💘</h1>
+    `;
+  });
+});
+
+// cuoricini
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.bottom = "0";
+  h.style.fontSize = Math.random() * 20 + 12 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
